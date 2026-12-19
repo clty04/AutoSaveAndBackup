@@ -875,6 +875,9 @@ public class AutoSaveAndBackupDiagnosticsWindow : EditorWindow
     private const float ButtonRadius = 4f;       // OK 按钮圆角
     private const float ButtonBorder = 1f;       // OK 按钮描边粗细
 
+    private const string RepositoryUrl = "https://github.com/clty04/AutoSaveAndBackup.git"; // 点击签名图形打开的仓库地址
+    private const double LinkOpenCooldownSeconds = 1.5d; // 防止连续点击重复打开多个浏览器窗口
+
     private static readonly Color32 BodyColor = new Color32(240, 240, 240, 255);          // #F0F0F0
     private static readonly Color32 InkColor = new Color32(0, 0, 0, 255);
     private static readonly Color32 BtnFillNormal = new Color32(253, 253, 253, 255);      // #FDFDFD
@@ -966,6 +969,9 @@ public class AutoSaveAndBackupDiagnosticsWindow : EditorWindow
     private bool okHover;
     private bool okPressed;
     private bool heightChecked;
+    private bool iconPressed;
+    private static bool linkLaunching;
+    private static double lastLinkLaunchTime = -1d;
 
     // ------------------------------------------------------------------ 入口
     /// <summary>以模态方式显示诊断信息弹窗。调用会阻塞到窗口关闭（与原 DisplayDialog 一致）。</summary>
@@ -1285,6 +1291,7 @@ public class AutoSaveAndBackupDiagnosticsWindow : EditorWindow
             float iconY = heightPx * IconCenterYRatio - IconSize * 0.5f;
             Rect iconRect = SnapRect(new Rect(iconX * inv, iconY * inv, IconSize * inv, IconSize * inv), pp);
             GUI.DrawTexture(iconRect, iconTexture, ScaleMode.StretchToFill, true);
+            HandleIconClick(iconRect);
         }
 
         // 正文：x=158、折行宽 398、首行距顶 17（墨迹 y=19），均为物理像素
@@ -1297,6 +1304,67 @@ public class AutoSaveAndBackupDiagnosticsWindow : EditorWindow
             (heightPx - PadBottom - ButtonHeight) * inv,
             ButtonWidth * inv, ButtonHeight * inv), pp);
         if (DrawOkButton(okRect)) Close();
+    }
+
+    /// <summary>
+    /// 处理签名图形的点击：按下与抬起都落在图形内才算一次点击，鼠标悬停时显示手型光标。
+    /// </summary>
+    private void HandleIconClick(Rect iconRect)
+    {
+        Event e = Event.current;
+        bool hover = iconRect.Contains(e.mousePosition);
+        if (hover) EditorGUIUtility.AddCursorRect(iconRect, MouseCursor.Link);
+
+        if (e.type == EventType.MouseDown && e.button == 0 && hover)
+        {
+            iconPressed = true;
+            e.Use();
+            Repaint();
+            return;
+        }
+
+        if (e.type == EventType.MouseUp && e.button == 0)
+        {
+            bool wasPressed = iconPressed;
+            iconPressed = false;
+            if (wasPressed)
+            {
+                e.Use();
+                Repaint();
+                if (hover) OpenRepository();
+            }
+        }
+    }
+
+    /// <summary>
+    /// 调用系统默认浏览器打开仓库地址；带并发锁与冷却时间，避免连续点击弹出多个窗口。
+    /// 浏览器启动失败时记录警告并在窗口内提示用户手动访问。
+    /// </summary>
+    private void OpenRepository()
+    {
+        double now = EditorApplication.timeSinceStartup;
+        if (linkLaunching) return;
+        if (lastLinkLaunchTime >= 0d && now - lastLinkLaunchTime < LinkOpenCooldownSeconds) return;
+
+        linkLaunching = true;
+        lastLinkLaunchTime = now;
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+            {
+                FileName = RepositoryUrl,
+                UseShellExecute = true
+            });
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning("[AutoSaveAndBackup] 无法打开默认浏览器：" + ex.Message + "\n请手动访问：" + RepositoryUrl);
+            ShowNotification(new GUIContent("无法打开默认浏览器，请手动访问仓库地址"), 4.0);
+        }
+        finally
+        {
+            linkLaunching = false;
+        }
     }
 
     private bool DrawOkButton(Rect rect)
