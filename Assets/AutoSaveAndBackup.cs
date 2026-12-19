@@ -877,6 +877,7 @@ public class AutoSaveAndBackupDiagnosticsWindow : EditorWindow
 
     private const string RepositoryUrl = "https://github.com/clty04/AutoSaveAndBackup.git"; // 点击签名图形打开的仓库地址
     private const double LinkOpenCooldownSeconds = 1.5d; // 防止连续点击重复打开多个浏览器窗口
+    private const float IconHoverAlpha = 0.55f;          // 鼠标悬停时签名图形的透明度（降低透明度形成变暗/变淡反馈）
 
     private static readonly Color32 BodyColor = new Color32(240, 240, 240, 255);          // #F0F0F0
     private static readonly Color32 InkColor = new Color32(0, 0, 0, 255);
@@ -969,6 +970,7 @@ public class AutoSaveAndBackupDiagnosticsWindow : EditorWindow
     private bool okHover;
     private bool okPressed;
     private bool heightChecked;
+    private bool iconHover;
     private bool iconPressed;
     private static bool linkLaunching;
     private static double lastLinkLaunchTime = -1d;
@@ -1290,8 +1292,28 @@ public class AutoSaveAndBackupDiagnosticsWindow : EditorWindow
             float iconX = (TextLeft - IconSize) * 0.5f;
             float iconY = heightPx * IconCenterYRatio - IconSize * 0.5f;
             Rect iconRect = SnapRect(new Rect(iconX * inv, iconY * inv, IconSize * inv, IconSize * inv), pp);
+
+            // 悬停反馈：鼠标在图形内时切换手型光标并降低图形透明度；移出后恢复默认光标与原始亮度。
+            bool hover = iconRect.Contains(e.mousePosition);
+            if (hover != iconHover)
+            {
+                iconHover = hover;
+                Repaint();
+            }
+            if (e.type == EventType.MouseLeaveWindow && iconHover)
+            {
+                iconHover = false;
+                iconPressed = false;
+                Repaint();
+            }
+            if (hover) EditorGUIUtility.AddCursorRect(iconRect, MouseCursor.Link);
+
+            Color prevColor = GUI.color;
+            GUI.color = hover ? new Color(1f, 1f, 1f, IconHoverAlpha) : Color.white;
             GUI.DrawTexture(iconRect, iconTexture, ScaleMode.StretchToFill, true);
-            HandleIconClick(iconRect);
+            GUI.color = prevColor;
+
+            HandleIconClick(iconRect, hover);
         }
 
         // 正文：x=158、折行宽 398、首行距顶 17（墨迹 y=19），均为物理像素
@@ -1307,13 +1329,11 @@ public class AutoSaveAndBackupDiagnosticsWindow : EditorWindow
     }
 
     /// <summary>
-    /// 处理签名图形的点击：按下与抬起都落在图形内才算一次点击，鼠标悬停时显示手型光标。
+    /// 处理签名图形的点击：按下与抬起都落在图形内才算一次点击（光标与悬停态由 OnGUI 统一处理）。
     /// </summary>
-    private void HandleIconClick(Rect iconRect)
+    private void HandleIconClick(Rect iconRect, bool hover)
     {
         Event e = Event.current;
-        bool hover = iconRect.Contains(e.mousePosition);
-        if (hover) EditorGUIUtility.AddCursorRect(iconRect, MouseCursor.Link);
 
         if (e.type == EventType.MouseDown && e.button == 0 && hover)
         {
