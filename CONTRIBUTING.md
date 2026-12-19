@@ -21,8 +21,8 @@
 
 - **Unity 版本**：2022.3 LTS（已验证 2022.3.62f3c1）。
 - **依赖**：零第三方依赖，仅使用 Unity 内置编辑器 API 与 .NET 基础类库。
-- **源码位置**：`Assets/AutoSaveAndBackup/Editor/AutoSaveAndBackup.cs`。
-- **本地调试**：将本仓库作为 Unity 工程打开，或将脚本复制到测试工程的任意 `Editor` 目录下。脚本必须位于名为 `Editor` 的目录中（或仅限 Editor 平台的 asmdef），否则会因引用 `UnityEditor` 导致构建报错。
+- **源码位置**：`Assets/AutoSaveAndBackup.cs`。
+- **本地调试**：将本仓库作为 Unity 工程打开，或将 `AutoSaveAndBackup.cs` 复制到测试工程的 `Assets` 目录下即可（脚本整体以 `#if UNITY_EDITOR` 包裹，不进入 Player 构建）。
 
 ## 代码约定
 
@@ -73,7 +73,7 @@ docs: 补充 EditorPrefs 配置说明
 2. 准备发行包 `release/<版本>/AutoSaveAndBackup_<版本>.zip`，包内目录为：
 
    ```text
-   Assets/AutoSaveAndBackup/Editor/AutoSaveAndBackup.cs
+   Assets/AutoSaveAndBackup.cs
    docs/diagnostics-window.png
    README.md
    ```

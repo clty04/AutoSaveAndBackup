@@ -40,7 +40,7 @@
 |---|---|
 | Unity 版本 | 已实测 **Unity 2022.3.62f3c1（2022.3 LTS）** |
 | 渲染管线 | BRP / URP / HDRP 均可，无管线耦合 |
-| 放置位置 | 必须位于名为 `Editor` 的目录下（或仅限 Editor 平台的 asmdef），不进入 Player 构建 |
+| 放置位置 | 直接放在 `Assets/` 目录下即可（脚本整体以 `#if UNITY_EDITOR` 包裹，不进入 Player 构建） |
 | 外部依赖 | 无，单个 C# 脚本即可运行 |
 
 </details>
@@ -53,9 +53,7 @@
 ```text
 AutoSaveAndBackup/
 ├── Assets/
-│   └── AutoSaveAndBackup/
-│       └── Editor/
-│           └── AutoSaveAndBackup.cs   # 工具全部源码（单文件）
+│   └── AutoSaveAndBackup.cs           # 工具全部源码（单文件）
 ├── docs/
 │   └── diagnostics-window.png         # 诊断信息窗口预览
 ├── release/
@@ -70,7 +68,7 @@ AutoSaveAndBackup/
 发行包 `AutoSaveAndBackup_v2.9.zip` 解压后的结构：
 
 ```text
-Assets/AutoSaveAndBackup/Editor/AutoSaveAndBackup.cs
+Assets/AutoSaveAndBackup.cs
 docs/diagnostics-window.png
 README.md
 ```
@@ -82,16 +80,16 @@ README.md
 <details>
 <summary>安装</summary>
 
-1. 将 `AutoSaveAndBackup_v2.9.zip` 解压到 Unity 工程根目录（与 `Assets/` 同级），确保脚本位于：
+1. 将 `AutoSaveAndBackup_v2.9.zip` 解压到 Unity 工程根目录（与 `Assets/` 同级），确保脚本位于 `<工程根目录>/Assets` 目录下：
 
    ```text
-   <工程根目录>/Assets/AutoSaveAndBackup/Editor/AutoSaveAndBackup.cs
+   <工程根目录>/Assets/AutoSaveAndBackup.cs
    ```
 
 2. 重新打开或切回 Unity，等待编译完成（Console 中不应出现 `error CS`）。
 3. 在顶部菜单打开 **`Tools > 自动备份工具`**。
 
-> 也可以只把 `AutoSaveAndBackup.cs` 复制到工程中任意 `Editor` 目录，例如 `Assets/Editor/AutoSaveAndBackup.cs`。
+> 也可以只把 `AutoSaveAndBackup.cs` 复制到工程的 `Assets` 目录下，例如 `<工程根目录>/Assets/AutoSaveAndBackup.cs`。
 
 </details>
 
@@ -235,7 +233,7 @@ Tools
 
 - **版本**：v2.9
 - **发行包**：`release/v2.9/AutoSaveAndBackup_v2.9.zip`
-- **包内文件**：`Assets/AutoSaveAndBackup/Editor/AutoSaveAndBackup.cs`、`README.md`、`docs/diagnostics-window.png`
+- **包内文件**：`Assets/AutoSaveAndBackup.cs`、`README.md`、`docs/diagnostics-window.png`
 - **许可证**：[MIT](LICENSE)
 - **贡献指南**：[CONTRIBUTING.md](CONTRIBUTING.md)
 - **更新日志**：[CHANGELOG.md](CHANGELOG.md)

@@ -7,9 +7,11 @@
 //   · 提供「识别并清理」与「诊断信息」菜单入口。
 // 兼容性：Built-in（BRP）/ URP / HDRP 通用，仅依赖 Unity 内置编辑器 API 与 .NET 基础类库。
 // 菜单位置：Tools > 自动备份工具。
-// 安装位置：必须位于任意名为 Editor 的目录下（或 asmdef 仅限 Editor 平台）。
+// 安装位置：直接放在工程 Assets 目录下即可（整份脚本以 #if UNITY_EDITOR 包裹，不进入 Player 构建）。
 // 许可证：MIT（详见仓库根目录 LICENSE）。
 // =====================================================================================
+
+#if UNITY_EDITOR
 
 using UnityEngine;
 using UnityEditor;
@@ -1359,3 +1361,5 @@ public class AutoSaveAndBackupDiagnosticsWindow : EditorWindow
         DestroyButtonTextures();
     }
 }
+
+#endif // UNITY_EDITOR
