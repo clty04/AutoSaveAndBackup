@@ -61,7 +61,7 @@ docs: 补充 EditorPrefs 配置说明
 
 ### 自测清单
 
-- [ ] Unity `-batchmode -quit -nographics` 编译通过，0 个 `error CS`。
+- [x] Unity `-batchmode -quit -nographics` 编译通过，0 个 `error CS`。
 - [ ] 在 100% 与 150% 缩放下验证菜单、自动备份与诊断窗口表现正常。
 - [ ] 确认未引入第三方依赖或新的 `.meta`/临时文件。
 - [ ] 已更新相关文档与 `CHANGELOG.md`。
@@ -71,11 +71,8 @@ docs: 补充 EditorPrefs 配置说明
 
 1. 更新源码文件头与 `CHANGELOG.md`，确认版本号一致。
 2. 准备发行包 `release/<版本>/AutoSaveAndBackup_<版本>.zip`，包内目录为：
-
    ```text
    Assets/AutoSaveAndBackup.cs
-   docs/diagnostics-window.png
    README.md
    ```
-
 3. 提交改动并打标签（例如 `v2.9`），在 GitHub Releases 中上传发行包 zip。

@@ -69,7 +69,6 @@ AutoSaveAndBackup/
 
 ```text
 Assets/AutoSaveAndBackup.cs
-docs/diagnostics-window.png
 README.md
 ```
 
@@ -233,7 +232,7 @@ Tools
 
 - **版本**：v2.9
 - **发行包**：`release/v2.9/AutoSaveAndBackup_v2.9.zip`
-- **包内文件**：`Assets/AutoSaveAndBackup.cs`、`README.md`、`docs/diagnostics-window.png`
+- **包内文件**：`Assets/AutoSaveAndBackup.cs`、`README.md`
 - **许可证**：[MIT](LICENSE)
 - **贡献指南**：[CONTRIBUTING.md](CONTRIBUTING.md)
 - **更新日志**：[CHANGELOG.md](CHANGELOG.md)
