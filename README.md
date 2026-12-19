@@ -1,6 +1,6 @@
 # 自动备份工具 · AutoSaveAndBackup
 
-> 零依赖的 Unity 编辑器场景自动保存与定时备份工具：按设定间隔保存当前场景并生成带时间戳的备份副本，支持备份上限清理、手动识别清理和诊断信息弹窗。
+> Unity 编辑器场景自动保存与定时备份工具：按设定间隔保存当前场景并生成带时间戳的备份副本，支持备份上限清理、手动识别清理和诊断信息弹窗。
 
 ![Unity](https://img.shields.io/badge/Unity-2022.3%20LTS-000000?logo=unity&logoColor=white)
 ![Render Pipeline](https://img.shields.io/badge/Pipeline-BRP%20%7C%20URP%20%7C%20HDRP-4C8BF5)
