@@ -20,7 +20,7 @@
 
 仅使用 Unity 内置编辑器 API 与 .NET 基础类库，不引入第三方包，Built-in（BRP）、URP、HDRP 通用。
 
-<details open>
+<details>
 <summary>功能特性</summary>
 
 - **自动保存并备份**：由编辑器更新循环计时，到点保存当前场景并复制备份，无需手动操作。
@@ -33,7 +33,7 @@
 
 </details>
 
-<details open>
+<details>
 <summary>环境要求</summary>
 
 | 项目 | 要求 |
@@ -45,7 +45,7 @@
 
 </details>
 
-<details open>
+<details>
 <summary>目录结构</summary>
 
 仓库结构：
@@ -60,8 +60,7 @@ AutoSaveAndBackup/
 │   └── diagnostics-window.png         # 诊断信息窗口预览
 ├── release/
 │   └── v2.9/
-│       ├── AutoSaveAndBackup_v2.9.zip # 发行包
-│       └── SHA256SUMS.txt             # 发行包校验值
+│       └── AutoSaveAndBackup_v2.9.zip # 发行包
 ├── CHANGELOG.md                       # 更新日志
 ├── CONTRIBUTING.md                    # 贡献指南
 ├── LICENSE                            # MIT 许可证
@@ -80,7 +79,7 @@ README.md
 
 </details>
 
-<details open>
+<details>
 <summary>安装</summary>
 
 1. 将 `AutoSaveAndBackup_v2.9.zip` 解压到 Unity 工程根目录（与 `Assets/` 同级），确保脚本位于：
@@ -96,10 +95,10 @@ README.md
 
 </details>
 
-<details open>
+<details>
 <summary>使用说明</summary>
 
-<details open>
+<details>
 <summary>菜单结构</summary>
 
 ```text
@@ -123,7 +122,7 @@ Tools
 
 </details>
 
-<details open>
+<details>
 <summary>快速开始</summary>
 
 1. 在 **`备份场景 > 自动备份场景`** 开启总开关（菜单项前出现 ✓）。
@@ -133,7 +132,7 @@ Tools
 
 </details>
 
-<details open>
+<details>
 <summary>自动备份流程</summary>
 
 1. 总开关开启、非播放模式，且距上次备份达到设定间隔时触发一次备份。
@@ -143,7 +142,7 @@ Tools
 
 </details>
 
-<details open>
+<details>
 <summary>备份识别与上限清理规则</summary>
 
 - **判定依据**：文件名末尾的 `<场景名>_yyyyMMdd_HHmmss` 时间戳；先剥离重名后缀（最多 4 层）再解析。
@@ -155,7 +154,7 @@ Tools
 
 </details>
 
-<details open>
+<details>
 <summary>识别并清理（手动）</summary>
 
 菜单 **`备份上限 > 识别并清理`** 分三步执行：
@@ -166,14 +165,14 @@ Tools
 
 </details>
 
-<details open>
+<details>
 <summary>调整备份上限</summary>
 
 选择 20 / 30 / 40 个或无限后：未超限时仅记录日志；已超限时弹窗显示当前数量与超出数量，可选择 **「立即清理」** 或 **「稍后」** 在下一次自动备份成功后清理。
 
 </details>
 
-<details open>
+<details>
 <summary>诊断信息</summary>
 
 打开 **`Tools > 自动备份工具 > 诊断信息`** 弹出模态窗口，内容示例：
@@ -195,7 +194,7 @@ Tools
 
 </details>
 
-<details open>
+<details>
 <summary>配置项（EditorPrefs）</summary>
 
 配置保存在 Unity `EditorPrefs` 中，键统一以 `AutoSaveAndBackup.` 开头（按用户环境保存，不随工程同步）：
@@ -209,7 +208,7 @@ Tools
 
 </details>
 
-<details open>
+<details>
 <summary>Console 日志标签</summary>
 
 | 标签 | 含义 |
@@ -221,7 +220,7 @@ Tools
 
 </details>
 
-<details open>
+<details>
 <summary>注意事项</summary>
 
 - **备份目录固定**为 `Assets/_Temp/`，位于 `Assets` 下会生成 `.meta`；工具只处理 `*.unity` 文件，不触碰其他资源。
@@ -231,7 +230,7 @@ Tools
 
 </details>
 
-<details open>
+<details>
 <summary>发行信息</summary>
 
 - **版本**：v2.9

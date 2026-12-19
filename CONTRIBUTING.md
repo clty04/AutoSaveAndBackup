@@ -78,11 +78,4 @@ docs: 补充 EditorPrefs 配置说明
    README.md
    ```
 
-3. 重新生成 `release/<版本>/SHA256SUMS.txt`：
-
-   ```bash
-   cd release/<版本>
-   sha256sum AutoSaveAndBackup_<版本>.zip > SHA256SUMS.txt
-   ```
-
-4. 提交改动并打标签（例如 `v2.9`），在 GitHub Releases 中上传 zip 与校验文件。
+3. 提交改动并打标签（例如 `v2.9`），在 GitHub Releases 中上传发行包 zip。
