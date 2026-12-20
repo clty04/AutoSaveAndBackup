@@ -2,12 +2,6 @@
 
 > Unity 编辑器场景自动保存与定时备份工具：按设定间隔保存当前场景并生成带时间戳的备份副本，支持备份上限清理、手动识别清理和诊断信息弹窗。
 
-![Unity](https://img.shields.io/badge/Unity-2022.3%20LTS-000000?logo=unity&logoColor=white)
-![Render Pipeline](https://img.shields.io/badge/Pipeline-BRP%20%7C%20URP%20%7C%20HDRP-4C8BF5)
-![Dependencies](https://img.shields.io/badge/Dependencies-Zero-2EA043)
-![Version](https://img.shields.io/badge/Release-v2.9-8957E5)
-![License](https://img.shields.io/badge/License-MIT-yellow)
-
 ![诊断信息窗口](docs/diagnostics-window.png)
 
 ## 项目简介
@@ -21,6 +15,7 @@
 仅使用 Unity 内置编辑器 API 与 .NET 基础类库，不引入第三方包，Built-in（BRP）、URP、HDRP 通用。
 
 <details>
+
 <summary>功能特性</summary>
 
 - **自动保存并备份**：由编辑器更新循环计时，到点保存当前场景并复制备份，无需手动操作。
@@ -34,18 +29,20 @@
 </details>
 
 <details>
+
 <summary>环境要求</summary>
 
-| 项目 | 要求 |
-|---|---|
-| Unity 版本 | 已实测 **Unity 2022.3.62f3c1（2022.3 LTS）** |
-| 渲染管线 | BRP / URP / HDRP 均可，无管线耦合 |
-| 放置位置 | 直接放在 `Assets/` 目录下即可（脚本整体以 `#if UNITY_EDITOR` 包裹，不进入 Player 构建） |
-| 外部依赖 | 无，单个 C# 脚本即可运行 |
+| 项目       | 要求                                                              |
+| -------- | --------------------------------------------------------------- |
+| Unity 版本 | 已实测 **Unity 2022.3.62f3c1（2022.3 LTS）**                         |
+| 渲染管线     | BRP / URP / HDRP 均可，无管线耦合                                       |
+| 放置位置     | 直接放在 `Assets/` 目录下即可（脚本整体以 `#if UNITY_EDITOR` 包裹，不进入 Player 构建） |
+| 外部依赖     | 无，单个 C# 脚本即可运行                                                  |
 
 </details>
 
 <details>
+
 <summary>目录结构</summary>
 
 仓库结构：
@@ -70,6 +67,7 @@ AutoSaveAndBackup/
 ```text
 Assets/AutoSaveAndBackup.cs
 README.md
+使用介绍.html
 ```
 
 运行时自动创建的备份目录为工程根目录下的 `Assets/_Temp/`。
@@ -77,14 +75,13 @@ README.md
 </details>
 
 <details>
+
 <summary>安装</summary>
 
 1. 将 `AutoSaveAndBackup_v2.9.zip` 解压到 Unity 工程根目录（与 `Assets/` 同级），确保脚本位于 `<工程根目录>/Assets` 目录下：
-
    ```text
    <工程根目录>/Assets/AutoSaveAndBackup.cs
    ```
-
 2. 重新打开或切回 Unity，等待编译完成（Console 中不应出现 `error CS`）。
 3. 在顶部菜单打开 **`Tools > 自动备份工具`**。
 
@@ -93,9 +90,11 @@ README.md
 </details>
 
 <details>
+
 <summary>使用说明</summary>
 
 <details>
+
 <summary>菜单结构</summary>
 
 ```text
@@ -120,6 +119,7 @@ Tools
 </details>
 
 <details>
+
 <summary>快速开始</summary>
 
 1. 在 **`备份场景 > 自动备份场景`** 开启总开关（菜单项前出现 ✓）。
@@ -130,6 +130,7 @@ Tools
 </details>
 
 <details>
+
 <summary>自动备份流程</summary>
 
 1. 总开关开启、非播放模式，且距上次备份达到设定间隔时触发一次备份。
@@ -140,6 +141,7 @@ Tools
 </details>
 
 <details>
+
 <summary>备份识别与上限清理规则</summary>
 
 - **判定依据**：文件名末尾的 `<场景名>_yyyyMMdd_HHmmss` 时间戳；先剥离重名后缀（最多 4 层）再解析。
@@ -152,6 +154,7 @@ Tools
 </details>
 
 <details>
+
 <summary>识别并清理（手动）</summary>
 
 菜单 **`备份上限 > 识别并清理`** 分三步执行：
@@ -163,6 +166,7 @@ Tools
 </details>
 
 <details>
+
 <summary>调整备份上限</summary>
 
 选择 20 / 30 / 40 个或无限后：未超限时仅记录日志；已超限时弹窗显示当前数量与超出数量，可选择 **「立即清理」** 或 **「稍后」** 在下一次自动备份成功后清理。
@@ -170,6 +174,7 @@ Tools
 </details>
 
 <details>
+
 <summary>诊断信息</summary>
 
 打开 **`Tools > 自动备份工具 > 诊断信息`** 弹出模态窗口，内容示例：
@@ -192,32 +197,35 @@ Tools
 </details>
 
 <details>
+
 <summary>配置项（EditorPrefs）</summary>
 
 配置保存在 Unity `EditorPrefs` 中，键统一以 `AutoSaveAndBackup.` 开头（按用户环境保存，不随工程同步）：
 
-| 键名 | 类型 | 默认值 | 说明 |
-|---|---|---|---|
-| `AutoSaveAndBackup.Enable` | `bool` | `false` | 自动备份总开关 |
-| `AutoSaveAndBackup.IntervalMinutes` | `int` | `30` | 备份间隔（分钟），仅 10 / 20 / 30，非法值回落为 30 |
-| `AutoSaveAndBackup.MaxCount` | `int` | `0` | 备份上限；`0` 为无限，有限档位 20 / 30 / 40，非法值回落为 0 |
-| `AutoSaveAndBackup.LastBackupTime` | `string` | 空 | 上次备份时间，用于跨编辑器会话继续计时 |
+| 键名                                  | 类型       | 默认值     | 说明                                      |
+| ----------------------------------- | -------- | ------- | --------------------------------------- |
+| `AutoSaveAndBackup.Enable`          | `bool`   | `false` | 自动备份总开关                                 |
+| `AutoSaveAndBackup.IntervalMinutes` | `int`    | `30`    | 备份间隔（分钟），仅 10 / 20 / 30，非法值回落为 30       |
+| `AutoSaveAndBackup.MaxCount`        | `int`    | `0`     | 备份上限；`0` 为无限，有限档位 20 / 30 / 40，非法值回落为 0 |
+| `AutoSaveAndBackup.LastBackupTime`  | `string` | 空       | 上次备份时间，用于跨编辑器会话继续计时                     |
 
 </details>
 
 <details>
+
 <summary>Console 日志标签</summary>
 
-| 标签 | 含义 |
-|---|---|
-| `[AutoSaveAndBackup]` | 保存、备份、清理、开关与配置变更的常规日志 |
-| `[AutoSaveAndBackup · 识别]` | 「识别并清理」的只读扫描结果与清理结果 |
+| 标签                         | 含义                    |
+| -------------------------- | --------------------- |
+| `[AutoSaveAndBackup]`      | 保存、备份、清理、开关与配置变更的常规日志 |
+| `[AutoSaveAndBackup · 识别]` | 「识别并清理」的只读扫描结果与清理结果   |
 
 </details>
 
 </details>
 
 <details>
+
 <summary>注意事项</summary>
 
 - **备份目录固定**为 `Assets/_Temp/`，位于 `Assets` 下会生成 `.meta`；工具只处理 `*.unity` 文件，不触碰其他资源。
@@ -228,11 +236,13 @@ Tools
 </details>
 
 <details>
+
 <summary>发行信息</summary>
 
 - **版本**：v2.9
 - **发行包**：`release/v2.9/AutoSaveAndBackup_v2.9.zip`
-- **包内文件**：`Assets/AutoSaveAndBackup.cs`、`README.md`
+- **包内文件**：`Assets/AutoSaveAndBackup.cs`、`README.md`、`使用介绍.html`
+- **GitHub：**[github.com/clty04/AutoSaveAndBackup](https://github.com/clty04/AutoSaveAndBackup)
 - **许可证**：[MIT](LICENSE)
 - **贡献指南**：[CONTRIBUTING.md](CONTRIBUTING.md)
 - **更新日志**：[CHANGELOG.md](CHANGELOG.md)
